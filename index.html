@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlPage">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Index IPTV — Ott Player Account</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --bg-dark: #090b0f;
+    --card-dark: #121620;
+    --border-dark: #1b2232;
+    --accent-blue: #3f72af;
+    --accent-glow: #00e5ff;
+    --text-white: #ffffff;
+    --text-muted: #8b95a5;
+    
+    /* متغيرات الأكواد الفرعية المدمجة */
+    --sub-bg: #131b2e;
+    --accent-neon: #00f0ff;
+    --accent-yellow: #ffcc00;
+    --danger: #ff3838;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); max-height: 0; overflow: hidden; }
+    to { opacity: 1; transform: translateY(0); max-height: 3000px; }
+  }
+
+  /* Header */
+  .header {
+    background: rgba(18, 22, 32, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-dark);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo-area { display: flex; align-items: center; gap: 14px; }
+  .brand-logo-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-blue);
+    box-shadow: 0 0 15px rgba(63, 114, 175, 0.4);
+  }
+  .brand-text { display: flex; flex-direction: column; }
+  .logo-text { font-size: 20px; font-weight: 900; color: var(--text-white); letter-spacing: 0.5px; }
+  .logo-sub { font-size: 12px; color: var(--text-muted); }
+  .header-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: white;
+  }
+  .brand-link.tg { background: #229ED9; }
+  .brand-link.yt { background: #FF0000; }
+  .brand-link:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(255,255,255,0.1); }
+  .brand-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+  /* Main Container */
+  .main-app-container { 
+    max-width: 550px; 
+    margin: 40px auto; 
+    padding: 0 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  }
+
+  /* Box Styles */
+  .ott-account-box {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .ott-account-box:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-blue);
+    box-shadow: 0 15px 35px rgba(63, 114, 175, 0.2);
+  }
+  .ott-box-title { font-size: 19px; font-weight: 700; color: var(--text-white); margin-bottom: 25px; position: relative; display: inline-block; }
+  .ott-box-title::after {
+    content: ''; display: block; width: 50%; height: 2px; background: var(--accent-blue); margin: 8px auto 0; border-radius: 2px; transition: width 0.3s ease;
+  }
+  .ott-account-box:hover .ott-box-title::after { width: 100%; background: var(--accent-glow); }
+
+  /* Grid Layout */
+  .ott-device-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; font-size: 15px; direction: ltr; text-align: left; }
+  .ott-device-grid div {
+    padding: 8px 12px; background: rgba(255, 255, 255, 0.02); border-radius: 6px; border-left: 3px solid var(--border-dark); transition: all 0.2s ease; color: var(--text-muted);
+  }
+  .ott-account-box:hover .ott-device-grid div { color: var(--text-white); background: rgba(63, 114, 175, 0.05); border-left-color: var(--accent-blue); }
+
+  /* Buttons */
+  .ott-action-btn {
+    width: 100%;
+    background: linear-gradient(135deg, rgba(63, 114, 175, 0.1), rgba(18, 22, 32, 0.6));
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    color: var(--text-white);
+    font-size: 24px;
+    font-weight: 600;
+    padding: 16px;
+    cursor: pointer;
+    font-family: inherit;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+  .ott-action-btn::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.2), transparent); transition: left 0.5s ease;
+  }
+  .ott-action-btn:hover { color: var(--accent-glow); border-color: var(--accent-blue); transform: scale(1.02); box-shadow: 0 0 20px rgba(0, 229, 255, 0.25); background: rgba(63, 114, 175, 0.2); }
+  .ott-action-btn:hover::before { left: 100%; }
+  .ott-action-btn:active { transform: scale(0.98); }
+
+  /* Container للأكواد بعد فتحها */
+  .embedded-code-container {
+    display: none;
+    background: var(--sub-bg);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: -15px;
+    box-shadow: 0 10px 30px rgba(0, 240, 255, 0.1);
+    animation: slideDown 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  }
+  .embedded-code-container.active { display: block; }
+
+  /* تنسيقات كود الشاشات والأندرويد الفرعية */
+  .section-title { font-size: 16px; color: var(--accent-yellow); margin: 20px 0 15px 0; display: flex; align-items: center; gap: 10px; }
+  .section-title:first-of-type { margin-top: 0; }
+  .media-container { width: 100%; text-align: center; margin: 15px 0 25px 0; }
+  .media-container img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(0, 240, 255, 0.2); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); }
+  .gif-group { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+  .gif-group img { width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(255, 56, 56, 0.2); }
+  .account-box { background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(0, 0, 0, 0.2)); border: 1px dashed var(--accent-neon); border-radius: 12px; padding: 20px; text-align: center; }
+  .credential-field { display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.4); padding: 12px 20px; border-radius: 8px; margin-bottom: 10px; direction: ltr; }
+  .credential-field:last-child { margin-bottom: 0; }
+  .credential-label { color: var(--accent-neon); font-weight: bold; font-size: 14px; }
+  .credential-value { color: var(--text-white); font-family: monospace; font-size: 16px; font-weight: bold; }
+  .note-box { background: rgba(255, 56, 56, 0.1); border-right: 4px solid var(--danger); padding: 15px; border-radius: 8px; margin-bottom: 25px; font-size: 14px; line-height: 1.6; text-align: right; }
+  .note-box.yellow-variant { background: rgba(255, 204, 0, 0.08); border-right-color: var(--accent-yellow); }
+  .solutions-container { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+  .sub-btn { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-radius: 10px; text-decoration: none; font-weight: 500; font-size: 14px; transition: all 0.3s ease; }
+  .sub-btn-tutorial { background: #24a1de; color: #fff; }
+  .sub-btn-tutorial:hover { background: #1d82b3; box-shadow: 0 0 15px rgba(36, 161, 222, 0.4); }
+  .sub-btn-web { background: transparent; border: 1px solid var(--accent-neon); color: var(--accent-neon); }
+  .sub-btn-web:hover { background: var(--accent-neon); color: var(--bg-dark); box-shadow: 0 0 15px rgba(0, 240, 255, 0.4); }
+  .footer-telegram { background: #17212b; padding: 20px; text-align: center; border-radius: 12px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+  .btn-telegram { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #0088cc, #00a2ed); color: white; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 15px; box-shadow: 0 4px 15px rgba(0, 136, 204, 0.3); transition: transform 0.3s ease; margin-bottom: 15px; }
+  .btn-telegram:hover { transform: scale(1.05); }
+
+  @media (max-width: 640px) {
+    .header { flex-direction: column; align-items: stretch; }
+    .logo-area { justify-content: center; }
+    .header-actions { justify-content: center; }
+    .main-app-container { padding: 0 15px 40px; margin: 20px auto; }
+    .ott-device-grid { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-area">
+    <img class="brand-logo-img" src="https://i.supaimg.com/a3c77c66-cd1e-4d70-91c8-ba0749c981e3.jpg" alt="INDEX IPTV Logo" onerror="this.style.display='none'">
+    <div class="brand-text">
+      <div class="logo-text">INDEX IPTV</div>
+      <div class="logo-sub">Ott Player Account</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <a href="https://t.me/indexiptv" target="_blank" class="brand-link tg">
+      <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.247-2.012 9.479c-.148.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.875.742z"></path></svg>
+      <span>تيليغرام</span>
+    </a>
+    <a href="https://youtube.com/@abtvabmod?si=BKqvvktC7XIhsn5D" target="_blank" class="brand-link yt">
+      <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93-.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+      <span>يوتيوب</span>
+    </a>
+  </div>
+</div>
+
+<div class="main-app-container">
+  
+  <div class="ott-account-box">
+    <div class="ott-box-title">Ott Player Account</div>
+    <div class="ott-device-grid">
+      <div>LG-WEBOS-TV</div>
+      <div>LG-NetCast-TV</div>
+      <div>Samsung tv Tizen</div>
+      <div>Apple Box Tv</div>
+      <div>VIDDA TV Hicince</div>
+      <div>Opera TV</div>
+    </div>
+  </div>
+
+  <button class="ott-action-btn" onclick="toggleCodeSection('tvSection')">Click Here</button>
+
+  <div id="tvSection" class="embedded-code-container">
+        <div class="section-title">
+            <i class="fas fa-key"></i>
+            <span>بيانات تسجيل الدخول</span>
+        </div>
+        <div class="account-box">
+            <div class="credential-field">
+                <span class="credential-value">abtvab</span>
+                <span class="credential-label">: Username <i class="fas fa-user-check" style="color: #4cd137;"></i></span>
+            </div>
+            <div class="credential-field">
+                <span class="credential-value">123456</span>
+                <span class="credential-label">: Password <i class="fas fa-lock" style="color: #4cd137;"></i></span>
+            </div>
+        </div>
+        <div class="media-container">
+            <img src="https://i.supaimg.com/f9d08422-3628-4a8f-a3b7-64c3a7d5e30a.png" alt="Account Info">
+        </div>
+        <div class="note-box">
+            <div style="font-weight: bold; color: var(--danger); margin-bottom: 5px;">
+                <i class="fas fa-exclamation-triangle"></i> تنبيه هام جداً:
+            </div>
+            الرجاء عدم إنشاء اسم جهاز جديد <strong>(New Device)</strong>. بل عليك الضغط على زر الريموت كنترول الأيمن واختيار اسم الجهاز الظاهر حسب نوع جهازك المستخدم حالياً.
+            <div class="gif-group">
+                <img src="https://i.supaimg.com/3d42aa85-2ac7-4336-b936-9432bb991143.gif" alt="Guide 1">
+                <img src="https://i.supaimg.com/e9ec9176-f89b-4d94-ab68-495b628c84d4.gif" alt="Guide 2">
+            </div>
+        </div>
+        <div class="section-title">
+            <i class="fas fa-tools"></i>
+            <span>حلول عدم توفر التطبيق على شاشات LG</span>
+        </div>
+        <div class="solutions-container">
+            <a href="https://t.me/indexiptvtutorial/22" target="_blank" class="sub-btn sub-btn-tutorial">
+                <span><i class="fab fa-telegram-plane"></i> الحل 1: شرح استخدام تطبيق Media Station X</span>
+                <i class="fas fa-play-circle"></i>
+            </a>
+            <a href="http://widget.ottplayer.tv/" target="_blank" class="sub-btn sub-btn-web">
+                <span><i class="fas fa-globe"></i> الحل 2: فتح الوجت (Widget) عبر المتصفح</span>
+                <i class="fas fa-external-link-alt"></i>
+            </a>
+        </div>
+        <div class="footer-telegram">
+            <div style="font-size: 13px; color: var(--accent-neon); margin-bottom: 8px; font-weight: bold;">طريقة التسجيل بالخطوات:</div>
+            <img src="https://i.supaimg.com/be4411c1-6293-449f-9bcf-db1478920be6.gif" alt="Registration Tutorial" style="max-width:100%; border-radius:8px;">
+        </div>
+  </div>
+
+  <div class="ott-account-box">
+    <div class="ott-box-title">Ott Player Account</div>
+    <div class="ott-device-grid">
+      <div>Android TV BOX</div>
+      <div>Android TV Stick</div>
+      <div>Android Mobile</div>
+      <div>iPhone Phone</div>
+      <div>PC</div>
+      <div>PC Web</div>
+    </div>
+  </div>
+
+  <button class="ott-action-btn" onclick="toggleCodeSection('androidSection')">Click Here</button>
+
+  <div id="androidSection" class="embedded-code-container">
+        <div class="section-title">
+            <i class="fas fa-key"></i>
+            <span>بيانات تسجيل الدخول</span>
+        </div>
+        <div class="account-box">
+            <div class="credential-field">
+                <span class="credential-value">indexiptv</span>
+                <span class="credential-label">: Username <i class="fas fa-user-check" style="color: #4cd137;"></i></span>
+            </div>
+            <div class="credential-field">
+                <span class="credential-value">123456</span>
+                <span class="credential-label">: Password <i class="fas fa-lock" style="color: #4cd137;"></i></span>
+            </div>
+        </div>
+        <div class="media-container">
+            <img src="https://i.ibb.co/CKdjQSp9/photo-2026-06-13-15-19-52.jpg" alt="Account Info">
+        </div>
+        <div class="note-box yellow-variant">
+            <div style="font-weight: bold; color: var(--accent-yellow); margin-bottom: 5px;">
+                <i class="fas fa-exclamation-circle"></i> تنبيه وتوجيه:
+            </div>
+            <strong>الرجاء اختيار الحساب المخصص لجهازك الحالي</strong> لضمان عمل الخدمة بثبات وبدون أي انقطاع.
+            </div>
+        <div class="section-title">
+            <i class="fas fa-tools"></i>
+            <span>فيديو شرح التسجيل على برنامج ott player للكمبيوتر PC</span>
+        </div>
+        <div class="solutions-container">
+            <a href="https://t.me/indexiptvtutorial/31" target="_blank" class="sub-btn sub-btn-tutorial">
+                <span><i class="fab fa-telegram-plane"></i> تشغيل الشرح عبر تلغرام</span>
+                <i class="fas fa-play-circle"></i>
+            </a>
+            <a href="http://widget.ottplayer.tv/" target="_blank" class="sub-btn sub-btn-web">
+                <span><i class="fas fa-globe"></i> الحل 2: فتح الوجت (Widget) عبر المتصفح</span>
+                <i class="fas fa-external-link-alt"></i>
+            </a>
+        </div>
+        <div class="footer-telegram">
+            <div style="font-size: 13px; color: var(--accent-neon); margin-bottom: 8px; font-weight: bold;">طريقة التسجيل بالخطوات:</div>
+            <img src="https://i.supaimg.com/abc49571-5185-4a89-9aed-b8e56a774414.gif" alt="Registration Tutorial" style="max-width:100%; border-radius:8px;">
+        </div>
+  </div>
+
+</div>
+
+<script>
+  function toggleCodeSection(sectionId) {
+    const allSections = ['tvSection', 'androidSection'];
+    allSections.forEach(id => {
+      if(id !== sectionId) {
+        document.getElementById(id).classList.remove('active');
+      }
+    });
+    
+    const targetSection = document.getElementById(sectionId);
+    targetSection.classList.toggle('active');
+    
+    if(targetSection.classList.contains('active')) {
+      setTimeout(() => {
+        targetSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 200);
+    }
+  }
+</script>
+
+</body>
+</html>
